@@ -1,0 +1,41 @@
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel='stylesheet' href='style.css'/>
+</head>
+<body>
+    <header>
+       <%- include('navbar', {links})%>
+    </header>
+    <h1>UPSTORE GAMING SHOP</h1>
+    <h2><%= message%></h2>
+
+    <form method="GET" action="/">
+        <select name="categories" onchange="this.form.submit()">
+            <option value="">All Platforms</option>
+
+            <% categories.forEach(cat => { %>
+                <option value="<%= cat.id %>" <%= selected == cat.id ? "selected" : "" %>>
+                    <%= cat.name %>
+            </option>
+            <%})%>
+        </select>
+    </form>
+    <div class="game-container">
+            <%games.map(game => {%>
+                <div class="game" id="<%= game.id %>">
+                    <img src="<%= game.image_url%>" height=150 width=200 alt="<%= game.game_name %>">
+                    <p class="game-name"><%= game.game_name %></p>
+                    <p class="game-price">$<%= game.price %></p>
+                    <p class="release-date">Game released: <%= game.release_date %></p>
+                    <hr>
+                    <div class="links">
+                        <a href="/games/<%= game.id %>/edit">edit</a>
+                        <a href="/games/<%= game.id %>/delete">delete</a>
+                    </div>
+                </div>
+            <% }) %>            
+        </div>
+
+
+    
+</body>
