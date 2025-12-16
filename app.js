@@ -25,9 +25,13 @@ const links = [
     {href: '/deleteGame', text: 'Delete Game'}
 ]
 
+app.use(express.urlencoded({extended: true}))
+app.use(express.json());
+
 //sends a request to the root '/' path
 app.get('/', homeController.homeController);
 app.get('/games/:id/edit', homeController.editGameController);
+app.post('/games/:id/edit', homeController.updateGameController);
 
 app.use('/', gameRouter);
 app.use('/', platformRouter);

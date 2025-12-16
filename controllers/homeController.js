@@ -1,4 +1,4 @@
-const { getAllCategories, getAllGames, getGamesByPlatform, getGameById } = require("../db/query");
+const { getAllCategories, getAllGames, getGamesByPlatform, getGameById, updateGame } = require("../db/query");
 
 const links = [
     {href: '/', text: 'Home'},
@@ -17,7 +17,6 @@ async function homeController(req, res) {
     } else {
         games = await getAllGames();
     }
-    console.log(games);
     const categories = await getAllCategories();
     
     
@@ -28,4 +27,10 @@ async function editGameController(req, res) {
     const game = await getGameById(id);
     res.render('editGame', {links, game})
 }
-module.exports = { homeController, editGameController};
+async function updateGameController(req, res) {
+    const body = req.body;
+    console.log(body)
+    await updateGame(body);
+    res.redirect('/')
+}
+module.exports = { homeController, editGameController, updateGameController};

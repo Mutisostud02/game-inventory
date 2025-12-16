@@ -1,11 +1,14 @@
+<% game.forEach(game => { %>
 <div class="game" id="<%= game.id %>">
-                    <img src="<%= game.image_url%>" height=150 width=200 alt="<%= game.game_name %>">
-                    <p class="game-name"><%= game.game_name %></p>
-                    <p class="game-price">$<%= game.price %></p>
-                    <p class="release-date">Game released: <%= game.release_date %></p>
-                    <hr>
-                    <div class="links">
-                        <a href="/games/<%= game.id %>:<%= links[0].href %>">edit</a>
-                        <a href="/games/<%= game.id%>:<%= links[1].href %>">delete</a>
-                    </div>
-                </div>
+    <img src="<%= game.image_url%>" height=150 width=200 alt="<%= game.game_name %>">
+    <form method="POST" action="/games/<%= game.id %>/edit">
+        <label style="display:none">ID: <input value="<%= game.id%>" name="id"></label>
+        <label style="display:block">Name: <input type="text" value="<%= game.game_name%>" name="game_name"></label>
+        <label style="display:block">Release date: <input type="date" name="release_date" value="<%= game.release_date %>"></label>
+        <label style="display:block">Price: <input type="number" step="0.01" value="<%= game.price %>" name="base_price"></label>
+        <label style="display:block">Image URL: <input type="text" value="<%= game.image_url%>" name="image_url"></label>
+        <button style="display:block" type="submit">update</button>
+        <hr>
+    </form>
+</div>
+<%})%>

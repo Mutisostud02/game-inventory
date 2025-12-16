@@ -29,7 +29,20 @@ async function getGamesByPlatform(platform_id) {
     }));
 }
 async function getGameById(id) {
-    const {rows} = await pool.query('SELECT * FROM game WHERE id = $1', [id]);
-    return rows[0];
+  const { rows } = await pool.query(
+    'SELECT id, game_name, base_price AS price, release_date, image_url FROM game WHERE game.id = $1',
+    [id]
+  );
+  return rows.map(g => ({
+    ...g,
+    release_date: g.release_date.toISOString().split('T')[0]
+  }));
 }
-module.exports = {getAllGames, getAllCategories, getGameById, getGamesByPlatform}
+async function updateGame(game) {
+    const { id, game_name, base_price, release_date, image_url } = game;
+    await pool.query(
+      'UPDATE game SET game_name = $1, base_price = $2, release_date = $3, image_url = $4 WHERE id = $5',
+      [game_name, base_price, release_date, image_url, id]
+    );
+}
+module.exports = {getAllGames, getAllCategories, getGameById, getGamesByPlatform, updateGame}
