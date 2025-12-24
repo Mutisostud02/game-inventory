@@ -45,4 +45,8 @@ async function updateGame(game) {
       [game_name, base_price, release_date, image_url, id]
     );
 }
-module.exports = {getAllGames, getAllCategories, getGameById, getGamesByPlatform, updateGame}
+
+async function deleteGame(id) {
+    await pool.query('DELETE FROM game WHERE id = $1', [id]);
+}
+module.exports = {getAllGames, getAllCategories, getGameById, getGamesByPlatform, updateGame , deleteGame}

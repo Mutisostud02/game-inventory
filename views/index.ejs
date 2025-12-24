@@ -30,7 +30,10 @@
                     <hr>
                     <div class="links">
                         <a href="/games/<%= game.id %>/edit">edit</a>
-                        <a href="/games/<%= game.id %>/delete">delete</a>
+                        <form action="/games/<%= game.id %>/delete" method="POST"
+                            onsubmit="return confirm('Are you sure you want to delete this game?')">
+                            <button type="submit">delete</button>
+                        </form>
                     </div>
                 </div>
             <% }) %>            

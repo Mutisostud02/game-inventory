@@ -32,6 +32,7 @@ app.use(express.json());
 app.get('/', homeController.homeController);
 app.get('/games/:id/edit', homeController.editGameController);
 app.post('/games/:id/edit', homeController.updateGameController);
+app.get('/games/:id/delete', homeController.deleteGameController);
 
 app.use('/', gameRouter);
 app.use('/', platformRouter);
